@@ -1,7 +1,7 @@
 {
   "name": "break",
-  "version": "0.1.0",
-  "description": "",
+  "version": "0.2.0",
+  "description": "A mindful break timer for your Mac",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
