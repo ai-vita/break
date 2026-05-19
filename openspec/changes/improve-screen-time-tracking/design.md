@@ -82,7 +82,7 @@ A dedicated macOS notification thread subscribes to `NSWorkspaceWillSleepNotific
 
 **[Wayland sway/wlroots idle gap]** → `user-idle2` returns `Err` on compositors without Mutter/KDE DBus. Mitigated by self-disable pattern — timer runs as if idle detection is off, no crash.
 
-**[`objc2` API surface]** → The `objc2` ecosystem is actively evolving. Pin to `objc2 = "0.5"`, `objc2-foundation = "0.2"`, `objc2-app-kit = "0.2"` in Cargo.toml. The notification subscription pattern needed here is stable and well-documented.
+**[`objc2` API surface]** → The `objc2` ecosystem is actively evolving. Pin to `objc2 = "0.6"`, `objc2-foundation = "0.3"`, `objc2-app-kit = "0.3"`, `block2 = "0.6"` in Cargo.toml. The notification subscription pattern needed here is stable and well-documented.
 
 **[Instant monotonicity on Windows]** → `std::time::Instant` on Windows is backed by `QueryPerformanceCounter`, which **does** advance during system sleep. Without OS event handling on Windows, a 2-hour suspend would cause an immediate break on wake. Acceptable for now given macOS-first scope.
 
